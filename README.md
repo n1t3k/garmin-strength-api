@@ -167,6 +167,33 @@ Authorization: Bearer <your_token>
 
 ## Tools
 
+### Workout Builder CLI
+
+Generate workout JSON from simple command-line arguments:
+
+```bash
+python tools/workout_builder.py \
+  --name "Home Workout" \
+  --exercise "PUSH_UP:3x15" \
+  --exercise "GOBLET_SQUAT:4x10:6kg" \
+  --exercise "PLANK:3x45s" \
+  --rest 60
+```
+
+**Exercise format:** `EXERCISE_NAME:SETSxREPS[:WEIGHTkg]`
+- `PUSH_UP:3x15` — 3 sets of 15 reps
+- `PLANK:3x60s` — 3 sets of 60 seconds (time-based)
+- `GOBLET_SQUAT:4x10:8kg` — 4 sets of 10 reps at 8kg
+
+**Options:**
+- `--name, -n` — Workout name (required)
+- `--exercise, -e` — Exercise spec (can be repeated)
+- `--rest, -r` — Rest between sets in seconds (default: 60)
+- `--output, -o` — Output file (default: stdout)
+- `--compact` — Compact JSON output
+
+### Validator
+
 - [`tools/validate.py`](tools/validate.py) — Basic JSON structure validator
 
 ## Contributing
